@@ -7,6 +7,7 @@
 #endif
 
 #include "../third_party/pdqsort/pdqsort.h"
+#include "../third_party/sotsort/include.h"
 
 #if __has_include(<tbb/concurrent_queue.h>)
 #define SORTLAB_HAVE_IPS4O 1

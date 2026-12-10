@@ -1,6 +1,6 @@
 # Research notes — comparison sorting and adaptive merging
 
-Updated 2026-10-03. These notes separate published guarantees from this
+Updated 2026-12-10. These notes separate published guarantees from this
 project's generated-input measurements.
 
 ## 1. Powersort and current CPython engineering
@@ -519,3 +519,13 @@ The first gate's failures motivate a sequential policy that retains the expected
 The strict C++20 build and full self-test pass, including 10 branch and comparator-accounting checks for this new algorithm. Training seeds 71--73 cover 19 distributions, two sizes, and six reference algorithms plus the candidate: 798 count rows and 16,758 timing rows, all valid. The frozen policy is tested on seeds 81--83 with 16 distributions, including rates held out from training: 672 count rows and 14,112 timing rows, all valid. These correspond to 96 matched workload cases for regret analysis.
 
 Against the fastest of six baselines per matched case, sparse held-out corruption (1,5,7,9,11%) has median regret +4.21%, mean +4.79%, and is within 5% in 15/30 cases. At 14--26%, where the previous gate's median regret was +31.48%, the sequential policy has median regret -0.64%, mean -0.57%, and is within 5% in 19/24 cases. Over all 96 matched cases, median regret is +2.67%, mean +3.58%, with 55/96 within 5% and 95th percentile +18.17%. Frequency varies under powersave, and the maximum case regret is +33.59%; these are local results, not a universal policy claim. Full data, route details, and the next paper are in `results/descent_portfolio_v1_heldout.csv`, `results/descent_portfolio_v1_analysis.md`, and `output/pdf/sorting_as_agent_research_v10.pdf`.
+
+## 25. SotSort stable bounded-buffer quicksort (2026-12-10)
+
+The weekly paper monitor found Lucas Sotomayor, [*SotSort: a stable quicksort with a tunable buffer*](https://arxiv.org/abs/2611.24786), first posted 2026-11-18 and revised 2026-11-19. The report describes a stable block-partitioning quicksort that gathers buffered blocks by rotation, with natural-run/Powersort routing for low run density and a bottom-up SymMerge fallback. Its O(1)-extra-memory entry uses a built-in 16 KiB array. The paper reports preliminary performance measurements and links a C++ implementation. The report and current repository caution that the current header is a reconstruction, not the source artifact used for its published measurements; this lab's measurements below are independent results on the pinned paper-revision snapshot.
+
+The lab vendors the unmodified MPL-2.0 header at upstream revision `b9e0df1f0282bbe7bb200c6171407194e5d90e45`, exposes its fixed-buffer `sot::stable_sort` as stable `sotsort`, and passes the lab's counting comparator through it. The upstream implementation requires copyable, default-constructible values; this CLI exercises `uint64_t`. It uses a fixed 16 KiB automatic buffer, so heap-allocation telemetry is zero and does not report that stack storage.
+
+Strict C++20 syntax validation (`g++ -O3 -march=native -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -fsyntax-only src/main.cpp`) succeeded. The full selftest passed, including 1,704 correctness/stability/counting checks for `sotsort`. The primary profile has 576 validated rows (8 inputs at n=100k, four algorithms, count seeds 31--33, five serial timing repetitions at timing seeds 31--33); held-out seeds 41--43 add 96 validated count rows. Every result has `ok=1`. The command recipe and aggregate report are in `results/README.md` and `results/sotsort_2611_tables.md`.
+
+Local results show a comparison/runtime tradeoff. On random inputs, SotSort uses 17.16 comparisons/element versus Powersort 15.29, `std_stable` 15.95, and `std_sort` 20.00; its serial median is 17.42 ns/element versus 70.29, 60.28, and 50.87 ns/element respectively. On 1,024-item runs it uses more comparisons than Powersort (17.14 vs 7.69 per element) but is faster here (16.88 vs 25.19 ns/element). On `nearly1`, it is slower than Powersort (8.76 vs 7.29 ns/element) and uses more comparisons (5.13 vs 2.69). Across all rows it handles equal keys stably and uses no tracked heap; its fixed stack buffer remains. Timings are machine- and harness-specific and do not reproduce the paper's comparisons against blitsort or Virtual-Memory Powersort.

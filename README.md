@@ -202,6 +202,8 @@ held-out results are in `results/skeletonsort_2610_tables.md`; on this machine
 the direct pointer-tree version is substantially slower and uses more memory
 than Powersort and `std_sort`.
 
+The registry also includes stable `sotsort`, from Sotomayor's [SotSort report](https://arxiv.org/abs/2611.24786), pinned to the unmodified paper-revision source under its MPL-2.0 license. Its local 100k comparison/runtime grid shows wins on several inputs and losses on others; the implementation uses a 16 KiB stack buffer that heap telemetry does not count. See `results/sotsort_2611_tables.md` and research notes section 25.
+
 The `milestone_d310ed5_*.csv` and `prefixpair_de3837c_*.csv` files use this
 schema. The seven older tracked CSV files are explicitly legacy: five are
 headerless 11-column benchmark checkpoints and two are 7-column FJ profiles.

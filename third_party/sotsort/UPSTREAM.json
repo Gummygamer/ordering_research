@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/sotomayorlucas/sotsort",
+  "revision": "b9e0df1f0282bbe7bb200c6171407194e5d90e45",
+  "paper": "https://arxiv.org/abs/2611.24786",
+  "retrieved": "2026-12-10",
+  "modified": false,
+  "sha256": {
+    "LICENSE": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+    "sotsort.hpp": "5fac5db17173328acf808f4f805a5d3e4570520aba459e161c555a3da511cc79"
+  }
+}

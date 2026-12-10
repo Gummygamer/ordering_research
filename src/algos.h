@@ -2560,6 +2560,12 @@ void skeleton_sort(T* a, size_t n, C cmp, uint64_t seed = 0x534b454c45544f4eULL)
     }
 }
 
+// Sotomayor's stable quicksort with a fixed ~16 KiB stack buffer.
+template <class T, class C>
+void sotsort(T* a, size_t n, C cmp) {
+    sot::stable_sort(a, n, cmp);
+}
+
 // ---------------------------------------------------------------------------
 // LSD radix sort (u64; non-comparison speed reference)
 // ---------------------------------------------------------------------------

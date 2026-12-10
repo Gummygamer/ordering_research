@@ -300,3 +300,17 @@ pointer-tree implementation uses about 18.9 MB auxiliary heap at 100k and is
 substantially slower than Powersort and `std_sort` in these measurements; the
 paper gives theoretical analysis, not empirical performance results. See
 `notes/research_notes.md` section 24 for details and commands.
+
+## 2026-12-10 SotSort paper study
+
+The weekly monitor found Sotomayor, *SotSort: a stable quicksort with a tunable
+buffer* (arXiv:2611.24786, 2026-11-18; revised 2026-11-19). `sotsort` wraps the
+paper-revision implementation's stable fixed-buffer path. The source is pinned
+and unmodified under its MPL-2.0 license in `third_party/sotsort/`; its
+16 KiB stack buffer is not included in heap telemetry. Strict C++20 validation
+and the full selftest passed (1,704 SotSort checks). The primary grid has 576
+validated rows and fresh-seed count validation has 96 rows. Results are mixed:
+SotSort is fast here on random and 1,024-run data despite higher counts than
+Powersort, but regresses on nearly sorted inputs. See
+`results/sotsort_2611_tables.md` and research notes section 25. This benchmark
+uses the lab harness and is not a reproduction of the paper's baselines.

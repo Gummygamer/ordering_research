@@ -1,5 +1,33 @@
 # Results inventory
 
+## SotSort stable bounded-buffer sorting (`sotsort-2611`)
+
+- `sotsort_2611_all.csv`: 576 validated rows for `sotsort`, `std_stable`,
+  `powersort`, and `std_sort` on eight 100k input patterns; count seeds
+  31--33 and five serial timing repetitions at timing seeds 31--33.
+- `sotsort_2611_heldout.csv`: 96 held-out count rows on the same patterns for
+  seeds 41--43.
+- `sotsort_2611_tables.md`: strict aggregation of all 672 validated rows.
+
+All rows have `ok=1`; the full selftest includes 1,704 successful
+correctness/stability/counting checks for SotSort. The pinned upstream snapshot
+is unmodified and licensed MPL-2.0. Reproduce with:
+
+```sh
+python3 scripts/run_bench.py --profile sotsort --build-id sotsort-2611 \
+  --output results/sotsort_2611_all.csv
+python3 scripts/run_bench.py --profile sotsort --phase count --sizes 100k \
+  --count-seeds 41,42,43 --no-build --build-id sotsort-2611 \
+  --output results/sotsort_2611_heldout.csv
+python3 scripts/aggregate.py results/sotsort_2611_all.csv \
+  results/sotsort_2611_heldout.csv \
+  --title 'SotSort stable bounded-buffer sorting (arXiv:2611.24786)' \
+  -o results/sotsort_2611_tables.md
+```
+
+The implementation uses a fixed 16 KiB stack buffer; zero heap allocation in
+the CSV does not mean zero auxiliary storage. See research notes section 25.
+
 ## Stronger baseline and certified-partition studies (2026-10-22)
 
 - `sota_baseline_audit_v1_20261022.csv`: 10,080 validated rows with pinned

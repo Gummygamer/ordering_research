@@ -257,6 +257,20 @@ PROFILES = {
         count_seeds=(1, 2, 3),
         time_seeds=(1,),
     ),
+    # Sotomayor's stable bounded-buffer quicksort (arXiv:2611.24786).
+    "sotsort": Profile(
+        grids=(
+            Grid(
+                ("sotsort", "std_stable", "powersort", "std_sort"),
+                ("random", "sorted", "reversed", "nearly1", "runs1024",
+                 "dup16", "equal", "organpipe"),
+                (100_000,),
+                5,
+            ),
+        ),
+        count_seeds=(31, 32, 33),
+        time_seeds=(31, 32, 33),
+    ),
     # Liu's learned and finite-prefix-tuned Shellsort sequence (arXiv:2609.29881)
     # against its closest practical baselines and two broad comparison sorts.
     "shellsort": Profile(
