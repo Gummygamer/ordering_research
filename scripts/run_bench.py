@@ -271,6 +271,14 @@ PROFILES = {
         count_seeds=(31, 32, 33),
         time_seeds=(31, 32, 33),
     ),
+    "prefix-pivot": Profile(
+        grids=(Grid(
+            ("prefix_pivot", "pdqsort_branchy", "std_sort", "powersort", "sotsort"),
+            ("random", "sorted", "reversed", "nearly1", "runs1024", "dup16",
+             "equal", "organpipe", "tail10"), (100_000,), 5,
+        ),),
+        count_seeds=(51, 52, 53), time_seeds=(51, 52, 53),
+    ),
     # Liu's learned and finite-prefix-tuned Shellsort sequence (arXiv:2609.29881)
     # against its closest practical baselines and two broad comparison sorts.
     "shellsort": Profile(

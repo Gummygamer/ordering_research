@@ -314,3 +314,12 @@ SotSort is fast here on random and 1,024-run data despite higher counts than
 Powersort, but regresses on nearly sorted inputs. See
 `results/sotsort_2611_tables.md` and research notes section 25. This benchmark
 uses the lab harness and is not a reproduction of the paper's baselines.
+
+## 2026-12-23 Prefix Pivot Sort paper study
+
+The monitor found [Prefix Pivot Sort](https://arxiv.org/abs/2612.25605)
+(2026-12-15). The lab exposes the pinned MIT-licensed C++ comparison path as
+`prefix_pivot`. Strict C++20 checks and the full selftest passed, including
+1,136 checks for the new unstable sort. The 810-row primary grid and 135
+held-out count rows all validated. See `results/prefix_pivot_2612_tables.md`
+and research notes section 26 for results and limitations.

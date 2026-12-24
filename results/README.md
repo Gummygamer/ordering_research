@@ -478,3 +478,26 @@ Both CSVs use `build_id=directional-2608` and `ok=1`. Reproduce the main grid
 with `python3 scripts/run_bench.py --profile directional --build-id directional-2608 --output results/directional_rerun.csv`.
 See `notes/research_notes.md` for the paper link, method scope, and
 interpretation.
+
+## Prefix Pivot Sort (`prefix-2612`)
+
+`prefix_pivot_2612_all.csv` contains 810 validated rows (nine 100k
+distributions, five algorithms, count seeds 51--53 and five serial timing
+rounds per seed). `prefix_pivot_2612_heldout.csv` contains 135 count rows
+for seeds 61--63. All rows have `ok=1`. The full selftest passed, including
+1,136 correctness/counting checks for the unstable comparison sort. The
+unmodified MIT-licensed upstream revision is recorded in
+`third_party/prefix_pivot/UPSTREAM.json`. See
+`prefix_pivot_2612_tables.md` and research notes section 26.
+
+```sh
+python3 scripts/run_bench.py --profile prefix-pivot --build-id prefix-2612 \
+  --output results/prefix_pivot_2612_all.csv
+python3 scripts/run_bench.py --profile prefix-pivot --phase count \
+  --count-seeds 61,62,63 --no-build --build-id prefix-2612 \
+  --output results/prefix_pivot_2612_heldout.csv
+python3 scripts/aggregate.py results/prefix_pivot_2612_all.csv \
+  results/prefix_pivot_2612_heldout.csv \
+  --title 'Prefix Pivot Sort (arXiv:2612.25605)' \
+  -o results/prefix_pivot_2612_tables.md
+```

@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/meysam-khadivi/prefix-pivot-sort",
+  "revision": "a02b284b2e1c7d30e96c6a6a83ca7d4377074981",
+  "paper": "https://arxiv.org/abs/2612.25605",
+  "retrieved": "2026-12-23",
+  "modified": false,
+  "sha256": {
+    "LICENSE-MIT": "a0ff0884f94a6d38107c3412675885c0250749fc22176f627cc586f67cc9fba1",
+    "prefix_pivot_sort.hpp": "e702feda1294368940dc61b8b3bb2c5fb047e590afb90a7191151b4c31a55b82"
+  }
+}

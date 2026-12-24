@@ -1,6 +1,6 @@
 # Research notes — comparison sorting and adaptive merging
 
-Updated 2026-12-10. These notes separate published guarantees from this
+Updated 2026-12-23. These notes separate published guarantees from this
 project's generated-input measurements.
 
 ## 1. Powersort and current CPython engineering
@@ -529,3 +529,13 @@ The lab vendors the unmodified MPL-2.0 header at upstream revision `b9e0df1f0282
 Strict C++20 syntax validation (`g++ -O3 -march=native -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror -fsyntax-only src/main.cpp`) succeeded. The full selftest passed, including 1,704 correctness/stability/counting checks for `sotsort`. The primary profile has 576 validated rows (8 inputs at n=100k, four algorithms, count seeds 31--33, five serial timing repetitions at timing seeds 31--33); held-out seeds 41--43 add 96 validated count rows. Every result has `ok=1`. The command recipe and aggregate report are in `results/README.md` and `results/sotsort_2611_tables.md`.
 
 Local results show a comparison/runtime tradeoff. On random inputs, SotSort uses 17.16 comparisons/element versus Powersort 15.29, `std_stable` 15.95, and `std_sort` 20.00; its serial median is 17.42 ns/element versus 70.29, 60.28, and 50.87 ns/element respectively. On 1,024-item runs it uses more comparisons than Powersort (17.14 vs 7.69 per element) but is faster here (16.88 vs 25.19 ns/element). On `nearly1`, it is slower than Powersort (8.76 vs 7.29 ns/element) and uses more comparisons (5.13 vs 2.69). Across all rows it handles equal keys stably and uses no tracked heap; its fixed stack buffer remains. Timings are machine- and harness-specific and do not reproduce the paper's comparisons against blitsort or Virtual-Memory Powersort.
+
+## 26. Prefix Pivot Sort (2026-12-23)
+
+The monitor found Meysam Khadiviboroujeni, [*Prefix Pivot Sort*](https://arxiv.org/abs/2612.25605), submitted 2026-12-15. The unstable comparison sort uses a sorted prefix maximum or suffix minimum as a pivot when a four-sample gate indicates a useful split, carrying a hint for the intact sorted part into recursion. It otherwise uses a ninther, partition variants, duplicate handling, and a heap fallback. A top-level natural-run pass merges useful runs. The paper reports single-machine C++, Rust, Go and Pascal benchmarks and extensive differential tests; the prefix/suffix paths lack a formal worst-case bound in the paper.
+
+The lab exposes the unmodified MIT-licensed C++ comparison implementation at revision `a02b284b2e1c7d30e96c6a6a83ca7d4377074981` as `prefix_pivot`. The optional integer radix entry is excluded. GCC selects the upstream default branchy/block path; Clang defaults to enabling its Lomuto variant. The lab's comparator wrapper measures comparisons, and heap telemetry excludes stack storage.
+
+Strict C++20 warnings-as-errors compilation and the full selftest passed, including 1,136 correctness/counting checks for this unstable algorithm. The primary grid covers nine 100k distributions, count seeds 51--53 and five serial timing rounds per seed; 135 additional count rows use held-out seeds 61--63. All 945 rows have `ok=1`. Commands and artifacts are listed in `results/README.md`.
+
+At 100k, random input averaged 18.50 comparisons/element and 18.63 ns/element for Prefix Pivot versus 18.62 and 45.34 for branchy pdqsort, 20.15 and 46.48 for std::sort, and 15.29 and 64.54 for Powersort. SotSort was faster at 16.09 ns/element. On nearly1, Prefix Pivot took 5.08 ns/element versus Powersort 7.22, while using 11.86 versus 2.68 comparisons/element. On runs1024 it took 25.52 versus 24.22 ns/element for Powersort, with peak tracked heap 537,856 versus 400,896 bytes. These are local harness results, not a reproduction of the paper's machines or all element types. See the aggregate tables for all inputs and baselines.

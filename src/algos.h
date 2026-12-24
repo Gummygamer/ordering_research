@@ -2566,6 +2566,12 @@ void sotsort(T* a, size_t n, C cmp) {
     sot::stable_sort(a, n, cmp);
 }
 
+// Prefix Pivot Sort uses the comparison path (the optional radix API is separate).
+template <class T, class C>
+void prefix_pivot_sort(T* a, size_t n, C cmp) {
+    if (n > 1) prefix_pivot::sort(a, a + n, cmp);
+}
+
 // ---------------------------------------------------------------------------
 // LSD radix sort (u64; non-comparison speed reference)
 // ---------------------------------------------------------------------------
